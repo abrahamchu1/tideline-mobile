@@ -1,0 +1,29 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>环游 · 摸鱼与路亚</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#082022;color:#fff;font:clamp(12px,1.5vw,20px) system-ui;overflow:hidden}iframe,main{position:fixed;inset:0;width:100%;height:100%;border:none}main{background:radial-gradient(ellipse at 12% 0%,#25494a,transparent 58%),#091c21;padding:6vh 6vw}header,footer{display:flex;align-items:center;justify-content:space-between}header{height:13vh}h1{font-size:2.2em;letter-spacing:.25em;margin:0;display:flex;align-items:center}small{font-weight:500;color:#afd4cf;font-size:.37em;letter-spacing:.3em;margin-left:1.3em}footer,header span{color:#b9d3d0;font-size:.8em;letter-spacing:.09em}section{display:flex;gap:2vw;margin:3vh 0;height:63vh}button{cursor:pointer;font:inherit;color:white}section button{width:50%;border:1px solid #ffffff42;border-radius:1.2em;position:relative;background-size:cover;background-position:center;display:flex;justify-content:end;flex-direction:column;align-items:start;text-align:left;padding:2em;overflow:hidden;transition:transform .2s}section button:hover{transform:translateY(-.35em);border-color:#ffda93}section button:after{content:'↗';position:absolute;bottom:1.15em;right:1.2em;border:1px solid #ffffff88;border-radius:50%;padding:.28em .52em;font-size:1.5em}b{font-size:2em;letter-spacing:.12em}em{font-style:normal;font-size:.8em;color:#efce91;letter-spacing:.16em}p{margin:.4em 0 0;color:#e2efef;font-size:.9em}#home{position:fixed;left:0;top:35%;background:#092731d9;border:1px solid #ffffff44;border-radius:0 16px 16px 0;font-size:clamp(11px,1vw,17px);padding:.72em 1em}#home[hidden],main[hidden]{display:none}footer span:last-child{color:#d9bf8f}@media(orientation:portrait){section{flex-direction:column;height:70vh}section button{width:100%;height:50%}header span{display:none}}
+</style>
+<main><header><h1>环游<small>HUANYOU</small></h1><span>第一人称 · 离线游玩</span></header>
+<section><button id=grab><em>01　/　浅水</em><b>摸鱼</b><p>抽水下塘，徒手捧鱼</p></button><button id=cast><em>02　/　岸钓</em><b>路亚</b><p>选饵抛投，控线搏鱼</p></button></section><footer><span>游戏中点左侧「玩法切换」返回这里</span><span>横屏体验</span></footer></main><button id=home hidden>‹ 玩法切换</button>
+<script>
+const data=DATA_HERE,frames=[],main=document.querySelector('main'),home=document.getElementById('home')
+let active=-1
+function hub(){
+ if(active<0)return
+ let f=frames[active]
+ f.contentWindow.pauseGame?.(true);f.hidden=true;active=-1;main.hidden=false;home.hidden=true
+}
+function go(i){
+ active=i;main.hidden=true
+ if(!frames[i]){
+ let f=frames[i]=document.createElement('iframe')
+ f.allow='autoplay; fullscreen'
+ f.onload=()=>{if(active===i)f.contentWindow.focus()}
+ f.srcdoc=data.html[i].replace(/###(\d+)###/g,(_,k)=>data.images[k])
+ document.body.prepend(f)
+ }
+ let f=frames[i];f.hidden=false;home.hidden=false;f.contentWindow.pauseGame?.(false);f.contentWindow.focus()
+}
+;['grab','cast'].forEach((id,i)=>{let b=document.getElementById(id);b.style.backgroundImage='linear-gradient(transparent 36%,#03151df5),url('+data.covers[i]+')';b.onclick=()=>go(i)})
+home.onclick=hub
+window.lake={back(){if(active>=0)hub()}}
+</script></html>

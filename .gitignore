@@ -1,0 +1,8 @@
+node_modules/
+tools/
+*.apk
+*.p12
+tidekey.txt
+__pycache__/
+.DS_Store
+build*/
